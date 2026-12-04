@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เส้นทางอาชีพ & เข้าใจชีวิตคนทำงาน | Career Matcher</title>
+  <!-- ฟอนต์ Bai Jamjuree จาก Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="container">
+      <h1>🌱 เข็มทิศอาชีพ & เข้าใจชีวิตคนทำงาน</h1>
+      <p class="subtitle">ค้นหาอาชีพที่เหมาะกับช่วงวัย งบประมาณ และความสามารถ พร้อมเจาะลึกความยากลำบากเบื้องหลังทุกอาชีพ</p>
+      
+      <!-- ปุ่มสลับโหมด 2 โหมด -->
+      <nav class="mode-tabs">
+        <button class="tab-btn active" data-mode="matcher">✨ โหมด 1: ค้นหาอาชีพที่ใช่</button>
+        <button class="tab-btn" data-mode="encyclopedia">📚 โหมด 2: คลังสำรวจอาชีพ & ความยากลำบาก</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== โหมด 1: ค้นหาอาชีพที่ใช่ ==================== -->
+    <section id="matcher-section" class="mode-section active">
+      <div class="card form-card">
+        <h2>กรอกข้อมูลเบื้องต้นเพื่อจับคู่อาชีพ (ไม่เก็บข้อมูลส่วนตัว)</h2>
+
+        <!-- 1. เลือกช่วงอายุ -->
+        <div class="form-group">
+          <label class="group-title">1. ช่วงอายุของคุณ</label>
+          <div class="pill-grid" id="age-options">
+            <label class="pill-item"><input type="radio" name="age" value="13-17"><span>13–17 ปี</span></label>
+            <label class="pill-item"><input type="radio" name="age" value="18-25" checked><span>18–25 ปี</span></label>
+            <label class="pill-item"><input type="radio" name="age" value="26-35"><span>26–35 ปี</span></label>
+            <label class="pill-item"><input type="radio" name="age" value="36-45"><span>36–45 ปี</span></label>
+            <label class="pill-item"><input type="radio" name="age" value="46-55"><span>46–55 ปี</span></label>
+            <label class="pill-item"><input type="radio" name="age" value="56-65"><span>56–65 ปี</span></label>
+            <label class="pill-item"><input type="radio" name="age" value="66-75"><span>66–75 ปี</span></label>
+            <label class="pill-item"><input type="radio" name="age" value="76-100"><span>76–100 ปี</span></label>
+          </div>
+        </div>
+
+        <!-- 2. เลือกงบประมาณ -->
+        <div class="form-group">
+          <label class="group-title">2. งบประมาณตั้งต้นที่มี</label>
+          <div class="pill-grid" id="budget-options">
+            <label class="pill-item"><input type="radio" name="budget" value="0-1000" checked><span>0 – 1,000 บาท (งบน้อย/เน้นแรงและทักษะ)</span></label>
+            <label class="pill-item"><input type="radio" name="budget" value="1000-10000"><span>1,000 – 10,000 บาท (อุปกรณ์ชุดเล็ก)</span></label>
+            <label class="pill-item"><input type="radio" name="budget" value="10000-100000"><span>10,000 – 100,000 บาท (เริ่มค้าขายจริงจัง)</span></label>
+            <label class="pill-item"><input type="radio" name="budget" value="100000+"><span>100,000 บาทขึ้นไป (เจ้าของกิจการ/สินทรัพย์)</span></label>
+          </div>
+        </div>
+
+        <!-- 3. เลือกความสามารถ (เลือกได้หลายข้อ) -->
+        <div class="form-group">
+          <label class="group-title">3. ความรู้ความสามารถหรือความถนัด (เลือกได้มากกว่า 1 ข้อ)</label>
+          <div class="pill-grid multi" id="skill-options">
+            <label class="pill-item"><input type="checkbox" name="skills" value="art"><span>🎨 วาดรูป / ออกแบบ / งานศิลปะ</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="storytelling"><span>✍️ เขียน / เล่าเรื่อง / ถ่ายทอดความรู้</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="speaking"><span>🗣️ พูดโน้มน้าว / เจรจา / ขายของ</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="tech"><span>💻 คอมพิวเตอร์ / โซเชียล / เขียนเว็บ / AI</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="cooking"><span>🍳 ทำอาหาร / เครื่องดื่ม / แปรรูป</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="craft"><span>🧵 งานฝีมือ / เย็บปัก / งานช่าง</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="nature"><span>🌿 ปลูกต้นไม้ / สมุนไพร / ดูแลสัตว์</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="care"><span>🤝 ดูแลผู้คน / ให้คำปรึกษา / เข้าใจจิตใจ</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="analysis"><span>📊 วางแผน / คิดวิเคราะห์ / จัดการเงิน</span></label>
+            <label class="pill-item"><input type="checkbox" name="skills" value="intuition"><span>🔮 สัญชาตญาณ / พยากรณ์ / พิธีกรรม</span></label>
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="match-btn" class="primary-btn">🔍 จับคู่อาชีพที่เหมาะกับฉัน</button>
+          <button id="reset-btn" class="secondary-btn">ล้างค่าที่เลือก</button>
+        </div>
+      </div>
+
+      <!-- พื้นที่แสดงผลลัพธ์การจับคู่ -->
+      <div id="match-results-container" class="results-area hidden">
+        <div class="results-header">
+          <h3 id="match-summary-text">ผลลัพธ์อาชีพที่แมตช์กับคุณ</h3>
+        </div>
+        <div id="match-cards-grid" class="career-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== โหมด 2: คลังสำรวจอาชีพทั้งหมด ==================== -->
+    <section id="encyclopedia-section" class="mode-section">
+      <div class="card filter-card">
+        <h2>📚 คลังข้อมูลอาชีพ & เจาะลึกความยากลำบาก</h2>
+        <p class="helper-text">ค้นหาชื่ออาชีพ หรือกรองตามช่วงวัยเพื่อศึกษาเบื้องหลังความท้าทายของคนทำงานแต่ละสาย</p>
+        
+        <div class="search-filter-bar">
+          <input type="text" id="search-input" placeholder="พิมพ์ค้นหาชื่ออาชีพ เช่น หมอดู, สมุนไพร, ร้านกาแฟ, โปรแกรมเมอร์...">
+          <select id="filter-age-select">
+            <option value="all">ทุกช่วงอายุ (13–100 ปี)</option>
+            <option value="13-17">อายุ 13–17 ปี</option>
+            <option value="18-25">อายุ 18–25 ปี</option>
+            <option value="26-35">อายุ 26–35 ปี</option>
+            <option value="36-45">อายุ 36–45 ปี</option>
+            <option value="46-55">อายุ 46–55 ปี</option>
+            <option value="56-65">อายุ 56–65 ปี</option>
+            <option value="66-75">อายุ 66–75 ปี</option>
+            <option value="76-100">อายุ 76–100 ปี</option>
+          </select>
+          <select id="filter-budget-select">
+            <option value="all">ทุกระดับงบประมาณ</option>
+            <option value="0-1000">งบ 0 – 1,000 บาท</option>
+            <option value="1000-10000">งบ 1,000 – 10,000 บาท</option>
+            <option value="10000-100000">งบ 10,000 – 100,000 บาท</option>
+            <option value="100000+">งบ 100,000 บาทขึ้นไป</option>
+          </select>
+        </div>
+        <div class="count-bar">แสดงทั้งหมด <span id="total-count">0</span> อาชีพ</div>
+      </div>
+
+      <div id="encyclopedia-grid" class="career-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Modal แสดงรายละเอียดเชิงลึก 5 หัวข้อเมื่อคลิกการ์ดอาชีพ -->
+  <div id="career-modal" class="modal hidden">
+    <div class="modal-backdrop"></div>
+    <div class="modal-content">
+      <button class="close-modal" id="close-modal-btn">&times;</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>สร้างขึ้นเพื่อเป็นเข็มทิศแนะแนวอาชีพและสร้างความเข้าใจในชีวิตคนทำงานทุกช่วงวัย</p>
+  </footer>
+
+  <!-- โหลดฐานข้อมูลอาชีพก่อนไฟล์ควบคุมการทำงาน -->
+  <script src="careers-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
